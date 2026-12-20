@@ -37,6 +37,7 @@ class ViewerActivity : AppCompatActivity(), PdfPageView.Listener {
     private lateinit var btnUndo: Button
     private lateinit var btnSave: Button
     private var speech: TextToSpeech? = null
+    private var speechReady = false
 
     private var doc: PdfDoc? = null
     private var srcFile: File? = null
@@ -78,10 +79,14 @@ class ViewerActivity : AppCompatActivity(), PdfPageView.Listener {
         findViewById<Button>(R.id.btnComment).setOnClickListener { showComments() }
         findViewById<Button>(R.id.btnFillSign).setOnClickListener {
             setTool(PdfPageView.Tool.TEXT)
-            Toast.makeText(this, "Tap a place to add a signature or text.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, R.string.sign_hint, Toast.LENGTH_LONG).show()
         }
         speech = TextToSpeech(this) { status ->
-            if (status == TextToSpeech.SUCCESS) speech?.language = Locale.getDefault()
+            if (status == TextToSpeech.SUCCESS) {
+                val result = speech?.setLanguage(Locale.getDefault())
+                speechReady = result != TextToSpeech.LANG_MISSING_DATA &&
+                    result != TextToSpeech.LANG_NOT_SUPPORTED
+            }
         }
 
         pageView = findViewById(R.id.pageView)
@@ -143,26 +148,46 @@ class ViewerActivity : AppCompatActivity(), PdfPageView.Listener {
     }
 
     private fun searchInDocument() {
-        val input = EditText(this).apply { hint = "Search text in this PDF" }
-        AlertDialog.Builder(this).setTitle("Find in document").setView(input)
-            .setPositiveButton("Search") { _, _ ->
+        val input = EditText(this).apply { hint = getString(R.string.search_hint) }
+        AlertDialog.Builder(this).setTitle(R.string.search_title).setView(input)
+            .setPositiveButton(R.string.search_action) { _, _ ->
                 val query = input.text.toString().trim()
                 val source = srcFile ?: return@setPositiveButton
                 if (query.isEmpty()) return@setPositiveButton
                 io.execute {
-                    val hits = try { PdfAdvancedTools.search(source, query) } catch (_: Exception) { emptyList() }
+                    val hits = try {
+                        PdfAdvancedTools.search(source, query)
+                    } catch (_: Exception) {
+                        emptyList()
+                    }
                     runOnUiThread {
-                        if (hits.isEmpty()) Toast.makeText(this, "No matches found. Scanned PDFs may need OCR.", Toast.LENGTH_LONG).show()
-                        else AlertDialog.Builder(this).setTitle("${hits.size} matches")
-                            .setItems(hits.take(60).map { "Page ${it.page}: ${it.excerpt}" }.toTypedArray()) { _, which ->
-                                showPage(hits[which].page - 1)
-                            }.setPositiveButton("Close", null).show()
+                        if (isFinishing || isDestroyed) return@runOnUiThread
+                        if (hits.isEmpty()) {
+                            Toast.makeText(this, R.string.search_no_match, Toast.LENGTH_LONG).show()
+                        } else {
+                            AlertDialog.Builder(this)
+                                .setTitle(getString(R.string.search_matches, hits.size))
+                                .setItems(
+                                    hits.take(60)
+                                        .map { getString(R.string.search_result_item, it.page, it.excerpt) }
+                                        .toTypedArray()
+                                ) { _, which -> showPage(hits[which].page - 1) }
+                                .setPositiveButton(R.string.close, null)
+                                .show()
+                        }
                     }
                 }
-            }.setNegativeButton("Cancel", null).show()
+            }.setNegativeButton(R.string.cancel, null).show()
     }
 
-    private fun bookmarkKey() = "bookmarks:" + (srcFile?.absolutePath ?: "unknown")
+    /**
+     * Bookmarks are keyed on the file NAME and size rather than its full path,
+     * so they survive the document being copied into storage again.
+     */
+    private fun bookmarkKey(): String {
+        val file = srcFile ?: return "bookmarks:unknown"
+        return "bookmarks:" + file.name + ":" + file.length()
+    }
 
     private fun toggleBookmark() {
         val prefs = getSharedPreferences("optimus_pdf", MODE_PRIVATE)
@@ -171,27 +196,59 @@ class ViewerActivity : AppCompatActivity(), PdfPageView.Listener {
         val added = pages.add(key)
         if (!added) pages.remove(key)
         prefs.edit().putStringSet(bookmarkKey(), pages).apply()
-        Toast.makeText(this, if (added) "Bookmark added" else "Bookmark removed", Toast.LENGTH_SHORT).show()
+        Toast.makeText(
+            this,
+            if (added) R.string.bookmark_added else R.string.bookmark_removed,
+            Toast.LENGTH_SHORT
+        ).show()
     }
 
     private fun showComments() {
-        val lines = annotations.mapIndexed { index, item -> "${index + 1}. Page ${item.page + 1} — ${item::class.simpleName}" }
-        AlertDialog.Builder(this).setTitle("Comments & annotations")
-            .setMessage(if (lines.isEmpty()) "No annotations yet." else lines.joinToString("\n"))
-            .setPositiveButton("Close", null).show()
+        val lines = annotations.mapIndexed { index, item ->
+            val label = when (item) {
+                is Annotation.Text -> item.text.take(40)
+                is Annotation.Highlight -> getString(R.string.comment_highlight)
+                is Annotation.Ink -> getString(R.string.comment_ink)
+                is Annotation.Picture -> getString(R.string.comment_image)
+            }
+            getString(R.string.comments_item, index + 1, item.page + 1, label)
+        }
+        AlertDialog.Builder(this).setTitle(R.string.comments_title)
+            .setMessage(if (lines.isEmpty()) getString(R.string.comments_empty) else lines.joinToString("\n"))
+            .setPositiveButton(R.string.close, null).show()
     }
 
     private fun showDocumentMenu() {
         val prefs = getSharedPreferences("optimus_pdf", MODE_PRIVATE)
-        val pages = prefs.getStringSet(bookmarkKey(), emptySet())?.mapNotNull { it.toIntOrNull() }?.sorted().orEmpty()
-        val items = arrayOf("View settings", "Pages", "Bookmarks & table of contents", "Comment list", "Add bookmark", "Read aloud", "Stop reading")
-        AlertDialog.Builder(this).setTitle(srcFile?.name ?: "Document").setItems(items) { _, which ->
+        val pages = prefs.getStringSet(bookmarkKey(), emptySet())
+            ?.mapNotNull { it.toIntOrNull() }?.sorted().orEmpty()
+        val items = arrayOf(
+            getString(R.string.doc_menu_settings),
+            getString(R.string.doc_menu_pages),
+            getString(R.string.doc_menu_bookmarks),
+            getString(R.string.doc_menu_comments),
+            getString(R.string.doc_menu_add_bookmark),
+            getString(R.string.doc_menu_read_aloud),
+            getString(R.string.doc_menu_stop_reading)
+        )
+        AlertDialog.Builder(this).setTitle(srcFile?.name ?: getString(R.string.document)).setItems(items) { _, which ->
             when (which) {
-                0 -> AlertDialog.Builder(this).setTitle("View settings").setItems(arrayOf("Fit page", "Fit width")) { _, _ -> }.show()
+                0 -> AlertDialog.Builder(this).setTitle(R.string.doc_menu_settings)
+                    .setItems(
+                        arrayOf(getString(R.string.fit_page), getString(R.string.fit_width))
+                    ) { _, mode ->
+                        if (mode == 0) pageView.fitPage() else pageView.fitWidth()
+                    }.show()
+
                 1 -> showPagePicker()
-                2 -> AlertDialog.Builder(this).setTitle("Bookmarks").setItems((if (pages.isEmpty()) listOf("No bookmarks yet") else pages.map { "Page ${it + 1}" }).toTypedArray()) { _, selected ->
-                    if (pages.isNotEmpty()) showPage(pages[selected])
-                }.show()
+                2 -> AlertDialog.Builder(this).setTitle(R.string.bookmarks_title)
+                    .setItems(
+                        (if (pages.isEmpty()) listOf(getString(R.string.bookmarks_empty))
+                        else pages.map { getString(R.string.bookmark_page, it + 1) }).toTypedArray()
+                    ) { _, selected ->
+                        if (pages.isNotEmpty()) showPage(pages[selected])
+                    }.show()
+
                 3 -> showComments()
                 4 -> toggleBookmark()
                 5 -> readAloud()
@@ -202,17 +259,35 @@ class ViewerActivity : AppCompatActivity(), PdfPageView.Listener {
 
     private fun showPagePicker() {
         val count = doc?.pageCount ?: return
-        AlertDialog.Builder(this).setTitle("Go to page")
-            .setItems((1..count).map { "Page $it" }.toTypedArray()) { _, which -> showPage(which) }.show()
+        AlertDialog.Builder(this).setTitle(R.string.go_to_page)
+            .setItems(
+                (1..count).map { getString(R.string.bookmark_page, it) }.toTypedArray()
+            ) { _, which -> showPage(which) }.show()
     }
 
     private fun readAloud() {
         val source = srcFile ?: return
+        if (!speechReady) {
+            Toast.makeText(
+                this,
+                getString(R.string.tts_unavailable, Locale.getDefault().displayLanguage),
+                Toast.LENGTH_LONG
+            ).show()
+            return
+        }
         io.execute {
-            val text = try { PdfAdvancedTools.extractText(source) } catch (_: Exception) { "" }
+            val text = try {
+                PdfAdvancedTools.extractText(source)
+            } catch (_: Exception) {
+                ""
+            }
             runOnUiThread {
-                if (text.isBlank()) Toast.makeText(this, "No selectable text. Try OCR for scanned pages.", Toast.LENGTH_LONG).show()
-                else speech?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "optimus-pdf-read")
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (text.isBlank()) {
+                    Toast.makeText(this, R.string.no_text_for_speech, Toast.LENGTH_LONG).show()
+                } else {
+                    speech?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "optimus-pdf-read")
+                }
             }
         }
     }

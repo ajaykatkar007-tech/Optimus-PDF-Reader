@@ -172,6 +172,21 @@ class PdfPageView @JvmOverloads constructor(
         invalidate()
     }
 
+    /** Fits the whole page inside the view (the default view). */
+    fun fitPage() = resetToFit()
+
+    /** Fits the page WIDTH to the view width, so small text becomes readable. */
+    fun fitWidth() {
+        val b = bitmap ?: return
+        if (width == 0) return
+        val s = width.toFloat() / b.width
+        matrix.reset()
+        matrix.postScale(s, s)
+        matrix.postTranslate(0f, (height - b.height * s) / 2f)
+        clamp()
+        invalidate()
+    }
+
     private fun zoomTo(target: Float, focusX: Float, focusY: Float) {
         val current = currentScale()
         if (current <= 0f) return

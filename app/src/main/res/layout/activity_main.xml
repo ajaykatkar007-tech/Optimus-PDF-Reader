@@ -187,6 +187,7 @@
                         android:background="@drawable/bg_action_icon"
                         android:gravity="center"
                         android:text="▤"
+                        android:importantForAccessibility="no"
                         android:textColor="@color/brand_red"
                         android:textSize="23sp" />
 
@@ -213,6 +214,7 @@
                         android:background="@drawable/bg_action_icon"
                         android:gravity="center"
                         android:text="✎"
+                        android:importantForAccessibility="no"
                         android:textColor="@color/brand_red"
                         android:textSize="23sp" />
 
@@ -239,6 +241,7 @@
                         android:background="@drawable/bg_action_icon"
                         android:gravity="center"
                         android:text="⇄"
+                        android:importantForAccessibility="no"
                         android:textColor="@color/brand_red"
                         android:textSize="23sp" />
 

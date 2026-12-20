@@ -67,4 +67,45 @@
     <string name="done_images">Saved %2$d page images to:\n%1$s</string>
     <string name="done_text">Saved text (%2$d characters) to:\n%1$s</string>
     <string name="share_failed">No app available to share this file.</string>
+
+    <!-- Viewer: search, bookmarks, comments, read aloud -->
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="document">Document</string>
+
+    <string name="sign_hint">Tap a place on the page, then type. Your text is placed there as a signature or a note.</string>
+
+    <string name="search_hint">Search text in this PDF</string>
+    <string name="search_title">Find in document</string>
+    <string name="search_action">Search</string>
+    <string name="search_no_match">No matches found. Scanned PDFs may need OCR first.</string>
+    <string name="search_matches">%1$d matches</string>
+    <string name="search_result_item">Page %1$d: %2$s</string>
+
+    <string name="bookmark_added">Bookmark added</string>
+    <string name="bookmark_removed">Bookmark removed</string>
+    <string name="bookmarks_title">Bookmarks</string>
+    <string name="bookmarks_empty">No bookmarks yet</string>
+    <string name="bookmark_page">Page %1$d</string>
+    <string name="go_to_page">Go to page</string>
+
+    <string name="comments_title">Comments and annotations</string>
+    <string name="comments_empty">No annotations yet.</string>
+    <string name="comments_item">%1$d. Page %2$d — %3$s</string>
+    <string name="comment_highlight">Highlight</string>
+    <string name="comment_ink">Pen stroke</string>
+    <string name="comment_image">Image</string>
+
+    <string name="doc_menu_settings">View settings</string>
+    <string name="doc_menu_pages">Pages</string>
+    <string name="doc_menu_bookmarks">Bookmarks</string>
+    <string name="doc_menu_comments">Comment list</string>
+    <string name="doc_menu_add_bookmark">Add bookmark</string>
+    <string name="doc_menu_read_aloud">Read aloud</string>
+    <string name="doc_menu_stop_reading">Stop reading</string>
+    <string name="fit_page">Fit page</string>
+    <string name="fit_width">Fit width</string>
+
+    <string name="no_text_for_speech">No selectable text in this file. Use OCR on scanned pages first.</string>
+    <string name="tts_unavailable">Read aloud needs a text-to-speech voice for %1$s. Install one in Android settings, then try again.</string>
 </resources>
