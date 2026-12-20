@@ -66,6 +66,8 @@ class ViewerActivity : AppCompatActivity(), PdfPageView.Listener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_viewer)
 
+        findViewById<android.widget.ImageButton>(R.id.btnBack).setOnClickListener { finish() }
+
         pageView = findViewById(R.id.pageView)
         txtPage = findViewById(R.id.txtPage)
         txtTitle = findViewById(R.id.txtTitle)
