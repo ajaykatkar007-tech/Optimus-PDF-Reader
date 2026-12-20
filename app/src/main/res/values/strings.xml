@@ -1,11 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Optimus PDF Reader</string>
-
-    <string name="open_pdf">Open PDF</string>
-    <string name="tools">Tools</string>
+    <string name="home_tagline">Read. Review. Organize.</string>
+    <string name="private_badge">ON-DEVICE</string>
+    <string name="home_greeting">Your documents, in focus.</string>
+    <string name="home_subtitle">A cleaner way to read and work with PDFs.</string>
+    <string name="hero_eyebrow">OPTIMUS PDF READER</string>
+    <string name="hero_title">Everything you need to work with PDFs.</string>
+    <string name="hero_subtitle">Open a document to read, mark up, and keep moving.</string>
+    <string name="quick_actions">Quick actions</string>
+    <string name="action_read">Read PDF</string>
+    <string name="action_annotate">Annotate</string>
+    <string name="action_convert">Convert</string>
     <string name="recent_files">Recent files</string>
-    <string name="no_recent">No recent files yet.\nTap \"Open PDF\" to pick one from your phone.</string>
+    <string name="recent_hint">ON THIS DEVICE</string>
+    <string name="explore_tools">Explore all PDF tools</string>
+    <string name="privacy_footer">Your documents stay on your device.</string>
+    <string name="open_pdf">Open a PDF</string>
+    <string name="tools">Tools</string>
+    <string name="no_recent">No recent files yet.\nOpen a PDF to see it here.</string>
+    <string name="back">Back</string>
+    <string name="viewer_subtitle">PDF DOCUMENT</string>
 
     <string name="page_of">%1$d / %2$d</string>
     <string name="tool_view">Read</string>
@@ -25,7 +40,7 @@
     <string name="undo_done">Last change removed</string>
     <string name="undo_empty">Nothing to undo</string>
 
-    <string name="tool_hint">Drag on the page to draw. Tap \"Read\" to go back to reading.</string>
+    <string name="tool_hint">Drag on the page to draw. Tap "Read" to go back to reading.</string>
     <string name="tap_for_text">Tap where you want the text.</string>
     <string name="tap_to_place_image">Now tap the page to place the image.</string>
     <string name="image_failed">That image could not be loaded.</string>
@@ -34,8 +49,10 @@
     <string name="text_add">Add</string>
 
     <string name="tools_title">PDF tools</string>
-    <string name="tools_subtitle">All of this runs on your phone. No upload, no subscription.</string>
-    <string name="tools_idle">Pick a tool above.</string>
+    <string name="tools_subtitle">Useful document tools, processed locally on your phone.</string>
+    <string name="tools_manage_heading">Create and combine</string>
+    <string name="tools_export_heading">Export and extract</string>
+    <string name="tools_idle">Choose a tool to get started.</string>
     <string name="tool_combine">Combine several PDFs into one</string>
     <string name="tool_images_to_pdf">Convert photos to PDF</string>
     <string name="tool_text_to_pdf">Convert a text file to PDF</string>
