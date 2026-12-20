@@ -39,9 +39,9 @@ object Ocr {
             if (!api.init(dataPath, language)) {
                 throw IllegalStateException("Tesseract could not load $language")
             }
-            api.pageSegMode = TessBaseAPI.PageSegMode.PSM_AUTO
+            api.setPageSegMode(TessBaseAPI.PageSegMode.PSM_AUTO)
             api.setImage(bitmap)
-            return api.ut8Text.orEmpty()
+            return api.getUTF8Text().orEmpty()
         } finally {
             api.recycle()
         }

@@ -6,15 +6,15 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.RectF as ARectF
+import com.tom_roush.pdfbox.cos.COSName
 import com.tom_roush.pdfbox.pdmodel.PDDocument
-import com.tom_roush.pdfbox.pdmodel.PDPage
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
-import com.tom_roush.pdfbox.pdmodel.PDRectangle
+import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
 import com.tom_roush.pdfbox.pdmodel.graphics.color.PDColor
 import com.tom_roush.pdfbox.pdmodel.graphics.color.PDDeviceRGB
 import com.tom_roush.pdfbox.pdmodel.graphics.image.PDImageXObject
-import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationHighlight
-import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationInk
+import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationMarkup
+import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationTextMarkup
 import java.io.File
 import kotlin.math.ceil
 import kotlin.math.max
@@ -31,6 +31,9 @@ object PdfAnnotator {
 
     /** Pixels per PDF point used when rasterising text. 4 = 288 dpi. */
     private const val TEXT_RASTER = 4f
+
+    /** PDFBox-Android ships no PDAnnotationInk class, so the subtype is set by hand. */
+    private const val SUB_TYPE_INK = "Ink"
 
     fun save(source: File, target: File, annotations: List<Annotation>, cacheDir: File) {
         PDDocument.load(source).use { doc ->
@@ -54,8 +57,8 @@ object PdfAnnotator {
         }
     }
 
-    private fun highlight(rect: ARectF): PDAnnotationHighlight {
-        val a = PDAnnotationHighlight()
+    private fun highlight(rect: ARectF): PDAnnotationTextMarkup {
+        val a = PDAnnotationTextMarkup(PDAnnotationTextMarkup.SUB_TYPE_HIGHLIGHT)
         a.rectangle = PDRectangle(rect.left, rect.bottom, rect.width(), rect.height())
         // Quad points: upper-left, upper-right, lower-left, lower-right.
         // Without them many viewers draw nothing for a text markup annotation.
@@ -70,8 +73,9 @@ object PdfAnnotator {
         return a
     }
 
-    private fun ink(points: List<android.graphics.PointF>): PDAnnotationInk {
-        val a = PDAnnotationInk()
+    private fun ink(points: List<android.graphics.PointF>): PDAnnotationMarkup {
+        val a = PDAnnotationMarkup()
+        a.cosObject.setItem(COSName.SUBTYPE, COSName.getPDFName(SUB_TYPE_INK))
         var minX = Float.MAX_VALUE
         var minY = Float.MAX_VALUE
         var maxX = -Float.MAX_VALUE
@@ -94,8 +98,7 @@ object PdfAnnotator {
             stroke[i * 2] = points[i].x
             stroke[i * 2 + 1] = points[i].y
         }
-        val strokes = ArrayList<FloatArray>(1)
-        strokes.add(stroke)
+        val strokes = arrayOf(stroke)
         a.inkList = strokes
         a.color = PDColor(floatArrayOf(0.85f, 0.15f, 0.15f), PDDeviceRGB.INSTANCE)
         a.contents = "Ink"
