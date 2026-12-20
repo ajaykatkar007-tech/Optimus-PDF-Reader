@@ -16,5 +16,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PdfReader"
+rootProject.name = "OptimusPDFReader"
 include(":app")
