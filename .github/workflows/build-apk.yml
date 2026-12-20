@@ -4,7 +4,6 @@ name: Build APK
 # Actions -> Build APK -> Run workflow
 on:
   pull_request:
-    branches: [ main, master ]
   workflow_dispatch:
   push:
     branches: [ main, master ]
