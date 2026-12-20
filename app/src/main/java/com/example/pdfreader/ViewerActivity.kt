@@ -14,6 +14,8 @@ import android.widget.FrameLayout
 import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
+import android.speech.tts.TextToSpeech
+import java.util.Locale
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -34,6 +36,7 @@ class ViewerActivity : AppCompatActivity(), PdfPageView.Listener {
     private lateinit var btnImage: Button
     private lateinit var btnUndo: Button
     private lateinit var btnSave: Button
+    private var speech: TextToSpeech? = null
 
     private var doc: PdfDoc? = null
     private var srcFile: File? = null
@@ -67,6 +70,19 @@ class ViewerActivity : AppCompatActivity(), PdfPageView.Listener {
         setContentView(R.layout.activity_viewer)
 
         findViewById<android.widget.ImageButton>(R.id.btnBack).setOnClickListener { finish() }
+        findViewById<Button>(R.id.btnSearch).setOnClickListener { searchInDocument() }
+        findViewById<Button>(R.id.btnShare).setOnClickListener { srcFile?.let { shareFile(it) } }
+        findViewById<Button>(R.id.btnBookmark).setOnClickListener { toggleBookmark() }
+        findViewById<Button>(R.id.btnMore).setOnClickListener { showDocumentMenu() }
+        findViewById<Button>(R.id.btnMoreTools).setOnClickListener { startActivity(Intent(this, ToolsActivity::class.java)) }
+        findViewById<Button>(R.id.btnComment).setOnClickListener { showComments() }
+        findViewById<Button>(R.id.btnFillSign).setOnClickListener {
+            setTool(PdfPageView.Tool.TEXT)
+            Toast.makeText(this, "Tap a place to add a signature or text.", Toast.LENGTH_LONG).show()
+        }
+        speech = TextToSpeech(this) { status ->
+            if (status == TextToSpeech.SUCCESS) speech?.language = Locale.getDefault()
+        }
 
         pageView = findViewById(R.id.pageView)
         txtPage = findViewById(R.id.txtPage)
@@ -124,6 +140,81 @@ class ViewerActivity : AppCompatActivity(), PdfPageView.Listener {
 
         updateToolButtons()
         showPage(0)
+    }
+
+    private fun searchInDocument() {
+        val input = EditText(this).apply { hint = "Search text in this PDF" }
+        AlertDialog.Builder(this).setTitle("Find in document").setView(input)
+            .setPositiveButton("Search") { _, _ ->
+                val query = input.text.toString().trim()
+                val source = srcFile ?: return@setPositiveButton
+                if (query.isEmpty()) return@setPositiveButton
+                io.execute {
+                    val hits = try { PdfAdvancedTools.search(source, query) } catch (_: Exception) { emptyList() }
+                    runOnUiThread {
+                        if (hits.isEmpty()) Toast.makeText(this, "No matches found. Scanned PDFs may need OCR.", Toast.LENGTH_LONG).show()
+                        else AlertDialog.Builder(this).setTitle("${hits.size} matches")
+                            .setItems(hits.take(60).map { "Page ${it.page}: ${it.excerpt}" }.toTypedArray()) { _, which ->
+                                showPage(hits[which].page - 1)
+                            }.setPositiveButton("Close", null).show()
+                    }
+                }
+            }.setNegativeButton("Cancel", null).show()
+    }
+
+    private fun bookmarkKey() = "bookmarks:" + (srcFile?.absolutePath ?: "unknown")
+
+    private fun toggleBookmark() {
+        val prefs = getSharedPreferences("optimus_pdf", MODE_PRIVATE)
+        val pages = prefs.getStringSet(bookmarkKey(), emptySet())?.toMutableSet() ?: mutableSetOf()
+        val key = pageIndex.toString()
+        val added = pages.add(key)
+        if (!added) pages.remove(key)
+        prefs.edit().putStringSet(bookmarkKey(), pages).apply()
+        Toast.makeText(this, if (added) "Bookmark added" else "Bookmark removed", Toast.LENGTH_SHORT).show()
+    }
+
+    private fun showComments() {
+        val lines = annotations.mapIndexed { index, item -> "${index + 1}. Page ${item.page + 1} — ${item::class.simpleName}" }
+        AlertDialog.Builder(this).setTitle("Comments & annotations")
+            .setMessage(if (lines.isEmpty()) "No annotations yet." else lines.joinToString("\n"))
+            .setPositiveButton("Close", null).show()
+    }
+
+    private fun showDocumentMenu() {
+        val prefs = getSharedPreferences("optimus_pdf", MODE_PRIVATE)
+        val pages = prefs.getStringSet(bookmarkKey(), emptySet())?.mapNotNull { it.toIntOrNull() }?.sorted().orEmpty()
+        val items = arrayOf("View settings", "Pages", "Bookmarks & table of contents", "Comment list", "Add bookmark", "Read aloud", "Stop reading")
+        AlertDialog.Builder(this).setTitle(srcFile?.name ?: "Document").setItems(items) { _, which ->
+            when (which) {
+                0 -> AlertDialog.Builder(this).setTitle("View settings").setItems(arrayOf("Fit page", "Fit width")) { _, _ -> }.show()
+                1 -> showPagePicker()
+                2 -> AlertDialog.Builder(this).setTitle("Bookmarks").setItems((if (pages.isEmpty()) listOf("No bookmarks yet") else pages.map { "Page ${it + 1}" }).toTypedArray()) { _, selected ->
+                    if (pages.isNotEmpty()) showPage(pages[selected])
+                }.show()
+                3 -> showComments()
+                4 -> toggleBookmark()
+                5 -> readAloud()
+                6 -> speech?.stop()
+            }
+        }.show()
+    }
+
+    private fun showPagePicker() {
+        val count = doc?.pageCount ?: return
+        AlertDialog.Builder(this).setTitle("Go to page")
+            .setItems((1..count).map { "Page $it" }.toTypedArray()) { _, which -> showPage(which) }.show()
+    }
+
+    private fun readAloud() {
+        val source = srcFile ?: return
+        io.execute {
+            val text = try { PdfAdvancedTools.extractText(source) } catch (_: Exception) { "" }
+            runOnUiThread {
+                if (text.isBlank()) Toast.makeText(this, "No selectable text. Try OCR for scanned pages.", Toast.LENGTH_LONG).show()
+                else speech?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "optimus-pdf-read")
+            }
+        }
     }
 
     // ------------------------------------------------------------- page flow
@@ -335,6 +426,8 @@ class ViewerActivity : AppCompatActivity(), PdfPageView.Listener {
 
     override fun onDestroy() {
         super.onDestroy()
+        speech?.stop()
+        speech?.shutdown()
         io.shutdown()
         doc?.close()
         doc = null
