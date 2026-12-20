@@ -1,11 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Optimus PDF Reader</string>
-
-    <string name="open_pdf">Open PDF</string>
-    <string name="tools">Tools</string>
+    <string name="home_tagline">Read. Review. Organize.</string>
+    <string name="private_badge">ON-DEVICE</string>
+    <string name="home_greeting">Your documents, in focus.</string>
+    <string name="home_subtitle">A cleaner way to read and work with PDFs.</string>
+    <string name="hero_eyebrow">OPTIMUS PDF READER</string>
+    <string name="hero_title">Everything you need to work with PDFs.</string>
+    <string name="hero_subtitle">Open a document to read, mark up, and keep moving.</string>
+    <string name="quick_actions">Quick actions</string>
+    <string name="action_read">Read PDF</string>
+    <string name="action_annotate">Annotate</string>
+    <string name="action_convert">Convert</string>
     <string name="recent_files">Recent files</string>
-    <string name="no_recent">No recent files yet.\nTap \"Open PDF\" to pick one from your phone.</string>
+    <string name="recent_hint">ON THIS DEVICE</string>
+    <string name="explore_tools">Explore all PDF tools</string>
+    <string name="privacy_footer">Your documents stay on your device.</string>
+    <string name="open_pdf">Open a PDF</string>
+    <string name="tools">Tools</string>
+    <string name="no_recent">No recent files yet.\nOpen a PDF to see it here.</string>
+    <string name="back">Back</string>
+    <string name="viewer_subtitle">PDF DOCUMENT</string>
 
     <string name="page_of">%1$d / %2$d</string>
     <string name="tool_view">Read</string>
@@ -25,7 +40,7 @@
     <string name="undo_done">Last change removed</string>
     <string name="undo_empty">Nothing to undo</string>
 
-    <string name="tool_hint">Drag on the page to draw. Tap \"Read\" to go back to reading.</string>
+    <string name="tool_hint">Drag on the page to draw. Tap "Read" to go back to reading.</string>
     <string name="tap_for_text">Tap where you want the text.</string>
     <string name="tap_to_place_image">Now tap the page to place the image.</string>
     <string name="image_failed">That image could not be loaded.</string>
@@ -34,8 +49,10 @@
     <string name="text_add">Add</string>
 
     <string name="tools_title">PDF tools</string>
-    <string name="tools_subtitle">All of this runs on your phone. No upload, no subscription.</string>
-    <string name="tools_idle">Pick a tool above.</string>
+    <string name="tools_subtitle">Useful document tools, processed locally on your phone.</string>
+    <string name="tools_manage_heading">Create and combine</string>
+    <string name="tools_export_heading">Export and extract</string>
+    <string name="tools_idle">Choose a tool to get started.</string>
     <string name="tool_combine">Combine several PDFs into one</string>
     <string name="tool_images_to_pdf">Convert photos to PDF</string>
     <string name="tool_text_to_pdf">Convert a text file to PDF</string>
@@ -50,4 +67,45 @@
     <string name="done_images">Saved %2$d page images to:\n%1$s</string>
     <string name="done_text">Saved text (%2$d characters) to:\n%1$s</string>
     <string name="share_failed">No app available to share this file.</string>
+
+    <!-- Viewer: search, bookmarks, comments, read aloud -->
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="document">Document</string>
+
+    <string name="sign_hint">Tap a place on the page, then type. Your text is placed there as a signature or a note.</string>
+
+    <string name="search_hint">Search text in this PDF</string>
+    <string name="search_title">Find in document</string>
+    <string name="search_action">Search</string>
+    <string name="search_no_match">No matches found. Scanned PDFs may need OCR first.</string>
+    <string name="search_matches">%1$d matches</string>
+    <string name="search_result_item">Page %1$d: %2$s</string>
+
+    <string name="bookmark_added">Bookmark added</string>
+    <string name="bookmark_removed">Bookmark removed</string>
+    <string name="bookmarks_title">Bookmarks</string>
+    <string name="bookmarks_empty">No bookmarks yet</string>
+    <string name="bookmark_page">Page %1$d</string>
+    <string name="go_to_page">Go to page</string>
+
+    <string name="comments_title">Comments and annotations</string>
+    <string name="comments_empty">No annotations yet.</string>
+    <string name="comments_item">%1$d. Page %2$d — %3$s</string>
+    <string name="comment_highlight">Highlight</string>
+    <string name="comment_ink">Pen stroke</string>
+    <string name="comment_image">Image</string>
+
+    <string name="doc_menu_settings">View settings</string>
+    <string name="doc_menu_pages">Pages</string>
+    <string name="doc_menu_bookmarks">Bookmarks</string>
+    <string name="doc_menu_comments">Comment list</string>
+    <string name="doc_menu_add_bookmark">Add bookmark</string>
+    <string name="doc_menu_read_aloud">Read aloud</string>
+    <string name="doc_menu_stop_reading">Stop reading</string>
+    <string name="fit_page">Fit page</string>
+    <string name="fit_width">Fit width</string>
+
+    <string name="no_text_for_speech">No selectable text in this file. Use OCR on scanned pages first.</string>
+    <string name="tts_unavailable">Read aloud needs a text-to-speech voice for %1$s. Install one in Android settings, then try again.</string>
 </resources>

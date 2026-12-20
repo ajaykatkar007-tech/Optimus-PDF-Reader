@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Optimus PDF Reader</string>
+    <string name="home_tagline">वाचा. तपासा. व्यवस्थित ठेवा.</string>
+    <string name="private_badge">फोनवरच</string>
+    <string name="home_greeting">तुमची कागदपत्रं, स्पष्टपणे.</string>
+    <string name="home_subtitle">PDF वाचण्याचा आणि त्यावर काम करण्याचा सोपा मार्ग.</string>
+    <string name="hero_eyebrow">OPTIMUS PDF READER</string>
+    <string name="hero_title">PDF साठी लागणारं सगळं.</string>
+    <string name="hero_subtitle">कागदपत्र उघडा, वाचा, खुणा करा आणि पुढे जा.</string>
+    <string name="quick_actions">पटकन करायची कामं</string>
+    <string name="action_read">PDF वाचा</string>
+    <string name="action_annotate">खुणा करा</string>
+    <string name="action_convert">रूपांतर</string>
+    <string name="recent_files">अलीकडच्या फाईली</string>
+    <string name="recent_hint">या फोनवर</string>
+    <string name="explore_tools">सगळी PDF साधनं बघा</string>
+    <string name="privacy_footer">तुमची कागदपत्रं फोनवरच राहतात.</string>
+    <string name="open_pdf">PDF उघडा</string>
+    <string name="tools">साधनं</string>
+    <string name="no_recent">अजून अलीकडची फाईल नाही.\nPDF उघडा, ती इथे दिसेल.</string>
+    <string name="back">मागे</string>
+    <string name="viewer_subtitle">PDF कागदपत्र</string>
+
+    <string name="page_of">%1$d / %2$d</string>
+    <string name="tool_view">वाचन</string>
+    <string name="tool_highlight">हायलाइट</string>
+    <string name="tool_pen">पेन</string>
+    <string name="tool_text">मजकूर</string>
+    <string name="tool_image">चित्र</string>
+    <string name="undo">रद्द करा</string>
+    <string name="save_copy">प्रत साठवा</string>
+
+    <string name="saved_to">साठवलं: %1$s</string>
+    <string name="share_title">शेअर करा</string>
+    <string name="nothing_to_save">आधी खूण किंवा मजकूर जोडा.</string>
+    <string name="save_failed">साठवता आलं नाही: %1$s</string>
+    <string name="open_failed">फाईल उघडता आली नाही: %1$s</string>
+    <string name="file_missing">ती फाईल आता उपलब्ध नाही.</string>
+    <string name="undo_done">शेवटचा बदल काढला</string>
+    <string name="undo_empty">काढायला काही नाही</string>
+
+    <string name="tool_hint">पानावर ओढून चितारा. वाचायला परत जायला \"वाचन\" दाबा.</string>
+    <string name="tap_for_text">मजकूर हवा तिथे टॅप करा.</string>
+    <string name="tap_to_place_image">आता चित्र ठेवायला पानावर टॅप करा.</string>
+    <string name="image_failed">ते चित्र उघडता आलं नाही.</string>
+    <string name="text_dialog_title">मजकूर जोडा</string>
+    <string name="text_hint">इथे लिहा. मराठी, हिंदी आणि इतर लिपी चालतील.</string>
+    <string name="text_add">जोडा</string>
+
+    <string name="tools_title">PDF साधनं</string>
+    <string name="tools_subtitle">उपयुक्त साधनं, सगळं तुमच्या फोनवरच चालतं.</string>
+    <string name="tools_manage_heading">तयार करा आणि जोडा</string>
+    <string name="tools_export_heading">बाहेर काढा</string>
+    <string name="tools_idle">सुरुवात करायला साधन निवडा.</string>
+    <string name="tool_combine">अनेक PDF एकत्र करा</string>
+    <string name="tool_images_to_pdf">फोटोंचं PDF करा</string>
+    <string name="tool_text_to_pdf">मजकूर फाईलचं PDF करा</string>
+    <string name="tool_pdf_to_images">PDF ची पानं चित्रांत काढा</string>
+    <string name="tool_pdf_to_text">PDF मधला मजकूर काढा</string>
+    <string name="tool_ocr">स्कॅनमधला मजकूर वाचा (OCR)</string>
+
+    <string name="working">काम चालू आहे…</string>
+    <string name="ocr_running">स्कॅन वाचतोय… प्रत्येक पानाला काही सेकंद लागतील.</string>
+    <string name="task_failed">अयशस्वी: %1$s</string>
+    <string name="done_file">इथे साठवलं:\n%1$s\n(%2$d फाईल वापरल्या)</string>
+    <string name="done_images">%2$d पानांची चित्रं इथे साठवली:\n%1$s</string>
+    <string name="done_text">मजकूर साठवला (%2$d अक्षरं):\n%1$s</string>
+    <string name="share_failed">ही फाईल शेअर करायला app नाही.</string>
+
+    <string name="cancel">रद्द करा</string>
+    <string name="close">बंद करा</string>
+    <string name="document">कागदपत्र</string>
+
+    <string name="sign_hint">पानावर जागा टॅप करा आणि लिहा. तुमचा मजकूर तिथे सही किंवा टिपण म्हणून बसेल.</string>
+
+    <string name="search_hint">या PDF मध्ये मजकूर शोधा</string>
+    <string name="search_title">कागदपत्रात शोधा</string>
+    <string name="search_action">शोधा</string>
+    <string name="search_no_match">काहीच सापडलं नाही. स्कॅन केलेल्या PDF साठी आधी OCR करा.</string>
+    <string name="search_matches">%1$d जागा सापडल्या</string>
+    <string name="search_result_item">पान %1$d: %2$s</string>
+
+    <string name="bookmark_added">बुकमार्क जोडला</string>
+    <string name="bookmark_removed">बुकमार्क काढला</string>
+    <string name="bookmarks_title">बुकमार्क</string>
+    <string name="bookmarks_empty">अजून बुकमार्क नाही</string>
+    <string name="bookmark_page">पान %1$d</string>
+    <string name="go_to_page">पानावर जा</string>
+
+    <string name="comments_title">टिप्पण्या आणि खुणा</string>
+    <string name="comments_empty">अजून खुणा नाहीत.</string>
+    <string name="comments_item">%1$d. पान %2$d — %3$s</string>
+    <string name="comment_highlight">हायलाइट</string>
+    <string name="comment_ink">पेनची रेषा</string>
+    <string name="comment_image">चित्र</string>
+
+    <string name="doc_menu_settings">दिसण्याच्या सेटिंग्ज</string>
+    <string name="doc_menu_pages">पानं</string>
+    <string name="doc_menu_bookmarks">बुकमार्क</string>
+    <string name="doc_menu_comments">टिप्पण्यांची यादी</string>
+    <string name="doc_menu_add_bookmark">बुकमार्क जोडा</string>
+    <string name="doc_menu_read_aloud">मोठ्याने वाचा</string>
+    <string name="doc_menu_stop_reading">वाचन थांबवा</string>
+    <string name="fit_page">पूर्ण पान</string>
+    <string name="fit_width">रुंदीएवढं</string>
+
+    <string name="no_text_for_speech">या फाईलमध्ये निवडता येणारा मजकूर नाही. स्कॅन केलेल्या पानांसाठी आधी OCR करा.</string>
+    <string name="tts_unavailable">मोठ्याने वाचनासाठी %1$s साठी आवाज लागतो. Android सेटिंग्जमध्ये आवाज इन्स्टॉल करा आणि पुन्हा प्रयत्न करा.</string>
+</resources>

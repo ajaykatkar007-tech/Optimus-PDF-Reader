@@ -3,6 +3,7 @@ name: Build APK
 # Run it by hand from the GitHub app or the website:
 # Actions -> Build APK -> Run workflow
 on:
+  pull_request:
   workflow_dispatch:
   push:
     branches: [ main, master ]
