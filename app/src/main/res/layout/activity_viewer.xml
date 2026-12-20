@@ -49,6 +49,38 @@
                 android:textSize="11sp" />
         </LinearLayout>
 
+        <Button
+            android:id="@+id/btnSearch"
+            android:layout_width="36dp"
+            android:layout_height="44dp"
+            android:minWidth="0dp"
+            android:text="⌕"
+            android:contentDescription="Search" />
+
+        <Button
+            android:id="@+id/btnShare"
+            android:layout_width="36dp"
+            android:layout_height="44dp"
+            android:minWidth="0dp"
+            android:text="↗"
+            android:contentDescription="Share" />
+
+        <Button
+            android:id="@+id/btnBookmark"
+            android:layout_width="36dp"
+            android:layout_height="44dp"
+            android:minWidth="0dp"
+            android:text="☆"
+            android:contentDescription="Bookmark" />
+
+        <Button
+            android:id="@+id/btnMore"
+            android:layout_width="36dp"
+            android:layout_height="44dp"
+            android:minWidth="0dp"
+            android:text="⋮"
+            android:contentDescription="More options" />
+
         <TextView
             android:id="@+id/txtPage"
             android:layout_width="wrap_content"
@@ -117,6 +149,26 @@
                     app:cornerRadius="12dp" />
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnComment"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="7dp"
+                    android:text="Comment list"
+                    android:textAllCaps="false"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFillSign"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="7dp"
+                    android:text="Fill &amp; Sign"
+                    android:textAllCaps="false"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnHighlight"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="wrap_content"
@@ -180,6 +232,14 @@
                     android:textSize="12sp"
                     app:backgroundTint="@color/brand_red"
                     app:cornerRadius="12dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMoreTools"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:text="More tools"
+                    android:textAllCaps="false"
+                    android:textSize="12sp" />
             </LinearLayout>
         </HorizontalScrollView>
     </LinearLayout>
