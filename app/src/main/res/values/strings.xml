@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Optimus PDF Reader</string>
+
+    <string name="open_pdf">Open PDF</string>
+    <string name="tools">Tools</string>
+    <string name="recent_files">Recent files</string>
+    <string name="no_recent">No recent files yet.\nTap \"Open PDF\" to pick one from your phone.</string>
+
+    <string name="page_of">%1$d / %2$d</string>
+    <string name="tool_view">Read</string>
+    <string name="tool_highlight">Highlight</string>
+    <string name="tool_pen">Pen</string>
+    <string name="tool_text">Text</string>
+    <string name="tool_image">Image</string>
+    <string name="undo">Undo</string>
+    <string name="save_copy">Save copy</string>
+
+    <string name="saved_to">Saved: %1$s</string>
+    <string name="share_title">Share</string>
+    <string name="nothing_to_save">Add a mark or some text first.</string>
+    <string name="save_failed">Could not save: %1$s</string>
+    <string name="open_failed">Could not open the file: %1$s</string>
+    <string name="file_missing">That file is no longer available.</string>
+    <string name="undo_done">Last change removed</string>
+    <string name="undo_empty">Nothing to undo</string>
+
+    <string name="tool_hint">Drag on the page to draw. Tap \"Read\" to go back to reading.</string>
+    <string name="tap_for_text">Tap where you want the text.</string>
+    <string name="tap_to_place_image">Now tap the page to place the image.</string>
+    <string name="image_failed">That image could not be loaded.</string>
+    <string name="text_dialog_title">Add text</string>
+    <string name="text_hint">Type here. Marathi, Hindi and other scripts are fine.</string>
+    <string name="text_add">Add</string>
+
+    <string name="tools_title">PDF tools</string>
+    <string name="tools_subtitle">All of this runs on your phone. No upload, no subscription.</string>
+    <string name="tools_idle">Pick a tool above.</string>
+    <string name="tool_combine">Combine several PDFs into one</string>
+    <string name="tool_images_to_pdf">Convert photos to PDF</string>
+    <string name="tool_text_to_pdf">Convert a text file to PDF</string>
+    <string name="tool_pdf_to_images">Export PDF pages as images</string>
+    <string name="tool_pdf_to_text">Export PDF as text</string>
+    <string name="tool_ocr">Read text from a scan (OCR)</string>
+
+    <string name="working">Working…</string>
+    <string name="ocr_running">Reading the scan… this takes a few seconds per page.</string>
+    <string name="task_failed">Failed: %1$s</string>
+    <string name="done_file">Saved to:\n%1$s\n(%2$d file(s) used)</string>
+    <string name="done_images">Saved %2$d page images to:\n%1$s</string>
+    <string name="done_text">Saved text (%2$d characters) to:\n%1$s</string>
+    <string name="share_failed">No app available to share this file.</string>
+</resources>
